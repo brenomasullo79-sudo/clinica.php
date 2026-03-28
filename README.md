@@ -1,3 +1,4 @@
+HEAD
 # 📋 Sistema de Gestão Médica em PHP
 
 Um projeto educacional de **Programação Orientada a Objetos (POO)** e arquitetura de software em PHP.
@@ -572,3 +573,7 @@ Este projeto é didático. Sugestões de melhorias são bem-vindas via pull requ
 ## Autor
 
 Luiz Lins (luizmagao@gmail.com)
+=======
+# clinica.php
+Atividade 01
+>>>>>>> 102667e0aa9f96157224e9d3e8eeeb52ebccbe71
