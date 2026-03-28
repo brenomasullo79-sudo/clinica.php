@@ -75,8 +75,27 @@ class RepositorioMedico implements RepositorioMedicoInterface
         return $stmt->execute();
     }
 
-    public function recuperar(Medico $medico): bool
-    {}
+    public function recuperar(Medico $medico): ?Medico {
+    $sql = "SELECT * FROM medicos WHERE id = :id";
+
+    $stmt = $this->conexao->prepare($sql);
+    $stmt->execute([
+        ':id' => $medico->recuperarId()
+    ]);
+
+    $dados = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$dados) {
+        return null;
+    }
+
+    return new Medico(
+        $dados['id'],
+        $dados['crm'],
+        $dados['nome'],
+        $dados['especialidade']
+    );
+    }
 
     private function hidratacao(PDOStatement $stmt): array
     {
